@@ -1,0 +1,629 @@
+import tkinter as tk
+from tkinter import messagebox
+
+
+# -----------------------------
+# YOUR ATM VARIABLES
+# -----------------------------
+
+pin = 4559
+initial = 1500
+
+
+# -----------------------------
+# MAIN WINDOW
+# -----------------------------
+
+root = tk.Tk()
+root.title("ATM Machine")
+root.geometry("500x650")
+root.resizable(False, False)
+
+
+# -----------------------------
+# CLEAR SCREEN
+# -----------------------------
+
+def clear_screen():
+    for widget in root.winfo_children():
+        widget.destroy()
+
+
+# -----------------------------
+# PIN SCREEN
+# -----------------------------
+
+def pin_screen():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="🏧 ATM MACHINE",
+        font=("Arial", 28, "bold")
+    ).pack(pady=40)
+
+    tk.Label(
+        root,
+        text="Enter Your PIN",
+        font=("Arial", 18)
+    ).pack(pady=10)
+
+    pin_entry = tk.Entry(
+        root,
+        font=("Arial", 20),
+        show="*",
+        justify="center"
+    )
+
+    pin_entry.pack(pady=15)
+
+    def login():
+
+        entered_pin = int(pin_entry.get())
+
+        if 4559 == entered_pin:
+            account_screen()
+        else:
+            messagebox.showerror(
+                "ATM",
+                "Incorrect PIN"
+            )
+
+    tk.Button(
+        root,
+        text="LOGIN",
+        font=("Arial", 16, "bold"),
+        width=15,
+        command=login
+    ).pack(pady=20)
+
+    tk.Button(
+        root,
+        text="EXIT",
+        font=("Arial", 14),
+        width=15,
+        command=root.destroy
+    ).pack(pady=10)
+
+
+# -----------------------------
+# ACCOUNT SCREEN
+# -----------------------------
+
+def account_screen():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="Select Account",
+        font=("Arial", 24, "bold")
+    ).pack(pady=50)
+
+    tk.Button(
+        root,
+        text="1. Saving Account",
+        font=("Arial", 16),
+        width=25,
+        height=2,
+        command=menu_screen
+    ).pack(pady=15)
+
+    tk.Button(
+        root,
+        text="2. Current Account",
+        font=("Arial", 16),
+        width=25,
+        height=2,
+        command=menu_screen
+    ).pack(pady=15)
+
+    tk.Button(
+        root,
+        text="3. Exit",
+        font=("Arial", 16),
+        width=25,
+        height=2,
+        command=root.destroy
+    ).pack(pady=15)
+
+
+# -----------------------------
+# MAIN MENU
+# -----------------------------
+
+def menu_screen():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="ATM MENU",
+        font=("Arial", 26, "bold")
+    ).pack(pady=30)
+
+    tk.Button(
+        root,
+        text="1. Balance Enquiry",
+        font=("Arial", 15),
+        width=25,
+        height=2,
+        command=balance_screen
+    ).pack(pady=7)
+
+    tk.Button(
+        root,
+        text="2. Deposit",
+        font=("Arial", 15),
+        width=25,
+        height=2,
+        command=deposit_screen
+    ).pack(pady=7)
+
+    tk.Button(
+        root,
+        text="3. Cash Withdrawal",
+        font=("Arial", 15),
+        width=25,
+        height=2,
+        command=withdrawal_screen
+    ).pack(pady=7)
+
+    tk.Button(
+        root,
+        text="4. PIN Change",
+        font=("Arial", 15),
+        width=25,
+        height=2,
+        command=pin_change_screen
+    ).pack(pady=7)
+
+    tk.Button(
+        root,
+        text="5. Mini Statement",
+        font=("Arial", 15),
+        width=25,
+        height=2,
+        command=mini_statement
+    ).pack(pady=7)
+
+    tk.Button(
+        root,
+        text="6. Exit",
+        font=("Arial", 15),
+        width=25,
+        height=2,
+        command=root.destroy
+    ).pack(pady=7)
+
+
+# -----------------------------
+# 1. BALANCE ENQUIRY
+# -----------------------------
+
+def balance_screen():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="Balance Enquiry",
+        font=("Arial", 24, "bold")
+    ).pack(pady=40)
+
+    tk.Label(
+        root,
+        text="Enter PIN",
+        font=("Arial", 16)
+    ).pack(pady=10)
+
+    pin_entry = tk.Entry(
+        root,
+        font=("Arial", 18),
+        show="*"
+    )
+
+    pin_entry.pack(pady=10)
+
+    def check_balance():
+
+        entered_pin = int(pin_entry.get())
+
+        if 4559 == entered_pin:
+
+            messagebox.showinfo(
+                "Balance",
+                f"Balance: ₹{initial}"
+            )
+
+            menu_screen()
+
+        else:
+
+            messagebox.showerror(
+                "ATM",
+                "Incorrect Pin"
+            )
+
+    tk.Button(
+        root,
+        text="CHECK BALANCE",
+        font=("Arial", 14),
+        width=20,
+        command=check_balance
+    ).pack(pady=20)
+
+    tk.Button(
+        root,
+        text="BACK",
+        font=("Arial", 14),
+        width=15,
+        command=menu_screen
+    ).pack(pady=10)
+
+
+# -----------------------------
+# 2. DEPOSIT
+# -----------------------------
+
+def deposit_screen():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="Deposit Amount",
+        font=("Arial", 24, "bold")
+    ).pack(pady=40)
+
+    amount_entry = tk.Entry(
+        root,
+        font=("Arial", 18)
+    )
+
+    amount_entry.pack(pady=15)
+
+    def deposit():
+
+        amount = int(amount_entry.get())
+
+        if amount % 100 != 0:
+
+            messagebox.showerror(
+                "ATM",
+                "Enter Amount in multiples of 500, 200, 100 only"
+            )
+
+        else:
+
+            a = amount // 500
+            rem = amount % 500
+
+            b = rem // 200
+            rem1 = rem % 200
+
+            c = rem1 // 100
+
+            result = (
+                f"500 × {a} = {500*a}\n"
+                f"200 × {b} = {200*b}\n"
+                f"100 × {c} = {100*c}\n\n"
+                f"Total Amount = "
+                f"{500*a + 200*b + 100*c}"
+            )
+
+            messagebox.showinfo(
+                "Deposit Details",
+                result
+            )
+
+            confirmation_screen(amount)
+
+    tk.Button(
+        root,
+        text="DEPOSIT",
+        font=("Arial", 15),
+        width=20,
+        command=deposit
+    ).pack(pady=20)
+
+    tk.Button(
+        root,
+        text="BACK",
+        font=("Arial", 14),
+        width=15,
+        command=menu_screen
+    ).pack(pady=10)
+
+
+# -----------------------------
+# DEPOSIT CONFIRMATION
+# -----------------------------
+
+def confirmation_screen(amount):
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="Confirm Amount",
+        font=("Arial", 24, "bold")
+    ).pack(pady=40)
+
+    tk.Label(
+        root,
+        text=f"Deposit Amount: ₹{amount}",
+        font=("Arial", 18)
+    ).pack(pady=20)
+
+    def correct_amount():
+
+        global initial
+
+        initial = initial + amount
+
+        messagebox.showinfo(
+            "ATM",
+            f"Total Amount: ₹{initial}"
+        )
+
+        menu_screen()
+
+    tk.Button(
+        root,
+        text="1. Correct Amount",
+        font=("Arial", 14),
+        width=20,
+        command=correct_amount
+    ).pack(pady=15)
+
+    tk.Button(
+        root,
+        text="2. Incorrect Amount",
+        font=("Arial", 14),
+        width=20,
+        command=deposit_screen
+    ).pack(pady=15)
+
+
+# -----------------------------
+# 3. CASH WITHDRAWAL
+# -----------------------------
+
+def withdrawal_screen():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="Cash Withdrawal",
+        font=("Arial", 24, "bold")
+    ).pack(pady=40)
+
+    tk.Label(
+        root,
+        text="Enter Withdrawal Amount",
+        font=("Arial", 16)
+    ).pack(pady=10)
+
+    amount_entry = tk.Entry(
+        root,
+        font=("Arial", 18)
+    )
+
+    amount_entry.pack(pady=10)
+
+    tk.Label(
+        root,
+        text="Enter PIN",
+        font=("Arial", 16)
+    ).pack(pady=10)
+
+    pin_entry = tk.Entry(
+        root,
+        font=("Arial", 18),
+        show="*"
+    )
+
+    pin_entry.pack(pady=10)
+
+    def withdraw():
+
+        global initial
+
+        amount = int(amount_entry.get())
+        entered_pin = int(pin_entry.get())
+
+        if 4559 == entered_pin:
+
+            messagebox.showinfo(
+                "ATM",
+                "Withdrawal completed"
+            )
+
+            balance = initial - amount
+
+            messagebox.showinfo(
+                "ATM",
+                f"Remaining Balance: ₹{balance}"
+            )
+
+            initial = balance
+
+            menu_screen()
+
+        else:
+
+            messagebox.showerror(
+                "ATM",
+                "Incorrect Pin"
+            )
+
+    tk.Button(
+        root,
+        text="WITHDRAW",
+        font=("Arial", 15),
+        width=20,
+        command=withdraw
+    ).pack(pady=20)
+
+    tk.Button(
+        root,
+        text="BACK",
+        font=("Arial", 14),
+        width=15,
+        command=menu_screen
+    ).pack(pady=10)
+
+
+# -----------------------------
+# 4. PIN CHANGE
+# -----------------------------
+
+def pin_change_screen():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="PIN Change",
+        font=("Arial", 24, "bold")
+    ).pack(pady=30)
+
+    tk.Label(
+        root,
+        text="Enter Mobile Number",
+        font=("Arial", 15)
+    ).pack(pady=5)
+
+    mobile_entry = tk.Entry(
+        root,
+        font=("Arial", 16)
+    )
+
+    mobile_entry.pack(pady=10)
+
+    tk.Label(
+        root,
+        text="Enter OTP",
+        font=("Arial", 15)
+    ).pack(pady=5)
+
+    otp_entry = tk.Entry(
+        root,
+        font=("Arial", 16)
+    )
+
+    otp_entry.pack(pady=10)
+
+    tk.Label(
+        root,
+        text="Enter New PIN",
+        font=("Arial", 15)
+    ).pack(pady=5)
+
+    new_pin_entry = tk.Entry(
+        root,
+        font=("Arial", 16),
+        show="*"
+    )
+
+    new_pin_entry.pack(pady=10)
+
+    tk.Label(
+        root,
+        text="Re-enter New PIN",
+        font=("Arial", 15)
+    ).pack(pady=5)
+
+    confirm_pin_entry = tk.Entry(
+        root,
+        font=("Arial", 16),
+        show="*"
+    )
+
+    confirm_pin_entry.pack(pady=10)
+
+    def change_pin():
+
+        num = mobile_entry.get()
+
+        if num == num:
+
+            otp = otp_entry.get()
+
+            if otp == otp:
+
+                a = new_pin_entry.get()
+                b = confirm_pin_entry.get()
+
+                if a == b:
+
+                    messagebox.showinfo(
+                        "ATM",
+                        "PIN Successfully Changed"
+                    )
+
+                    menu_screen()
+
+                else:
+
+                    messagebox.showerror(
+                        "ATM",
+                        "PIN Not Matched"
+                    )
+
+    tk.Button(
+        root,
+        text="CHANGE PIN",
+        font=("Arial", 15),
+        width=20,
+        command=change_pin
+    ).pack(pady=15)
+
+    tk.Button(
+        root,
+        text="BACK",
+        font=("Arial", 14),
+        width=15,
+        command=menu_screen
+    ).pack(pady=5)
+
+
+# -----------------------------
+# 5. MINI STATEMENT
+# -----------------------------
+
+def mini_statement():
+
+    clear_screen()
+
+    tk.Label(
+        root,
+        text="Mini Statement",
+        font=("Arial", 24, "bold")
+    ).pack(pady=40)
+
+    tk.Label(
+        root,
+        text="No transactions available",
+        font=("Arial", 16)
+    ).pack(pady=30)
+
+    tk.Button(
+        root,
+        text="BACK",
+        font=("Arial", 14),
+        width=15,
+        command=menu_screen
+    ).pack(pady=20)
+
+
+# -----------------------------
+# START ATM
+# -----------------------------
+
+pin_screen()
+
+root.mainloop()
