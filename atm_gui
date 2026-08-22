@@ -1,38 +1,14 @@
 import tkinter as tk
 from tkinter import messagebox
-
-
-# -----------------------------
-# YOUR ATM VARIABLES
-# -----------------------------
-
 pin = 4559
 initial = 1500
-
-
-# -----------------------------
-# MAIN WINDOW
-# -----------------------------
-
 root = tk.Tk()
 root.title("ATM Machine")
 root.geometry("500x650")
 root.resizable(False, False)
-
-
-# -----------------------------
-# CLEAR SCREEN
-# -----------------------------
-
 def clear_screen():
     for widget in root.winfo_children():
         widget.destroy()
-
-
-# -----------------------------
-# PIN SCREEN
-# -----------------------------
-
 def pin_screen():
 
     clear_screen()
@@ -86,11 +62,6 @@ def pin_screen():
         command=root.destroy
     ).pack(pady=10)
 
-
-# -----------------------------
-# ACCOUNT SCREEN
-# -----------------------------
-
 def account_screen():
 
     clear_screen()
@@ -127,12 +98,6 @@ def account_screen():
         height=2,
         command=root.destroy
     ).pack(pady=15)
-
-
-# -----------------------------
-# MAIN MENU
-# -----------------------------
-
 def menu_screen():
 
     clear_screen()
@@ -196,12 +161,6 @@ def menu_screen():
         height=2,
         command=root.destroy
     ).pack(pady=7)
-
-
-# -----------------------------
-# 1. BALANCE ENQUIRY
-# -----------------------------
-
 def balance_screen():
 
     clear_screen()
@@ -261,11 +220,6 @@ def balance_screen():
         width=15,
         command=menu_screen
     ).pack(pady=10)
-
-
-# -----------------------------
-# 2. DEPOSIT
-# -----------------------------
 
 def deposit_screen():
 
@@ -336,11 +290,6 @@ def deposit_screen():
         command=menu_screen
     ).pack(pady=10)
 
-
-# -----------------------------
-# DEPOSIT CONFIRMATION
-# -----------------------------
-
 def confirmation_screen(amount):
 
     clear_screen()
@@ -385,12 +334,6 @@ def confirmation_screen(amount):
         width=20,
         command=deposit_screen
     ).pack(pady=15)
-
-
-# -----------------------------
-# 3. CASH WITHDRAWAL
-# -----------------------------
-
 def withdrawal_screen():
 
     clear_screen()
@@ -475,11 +418,6 @@ def withdrawal_screen():
         width=15,
         command=menu_screen
     ).pack(pady=10)
-
-
-# -----------------------------
-# 4. PIN CHANGE
-# -----------------------------
 
 def pin_change_screen():
 
@@ -590,11 +528,6 @@ def pin_change_screen():
         command=menu_screen
     ).pack(pady=5)
 
-
-# -----------------------------
-# 5. MINI STATEMENT
-# -----------------------------
-
 def mini_statement():
 
     clear_screen()
@@ -619,10 +552,6 @@ def mini_statement():
         command=menu_screen
     ).pack(pady=20)
 
-
-# -----------------------------
-# START ATM
-# -----------------------------
 
 pin_screen()
 
